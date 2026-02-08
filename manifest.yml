@@ -1,0 +1,29 @@
+lzc-sdk-version: "0.1"
+name: gathio
+package: xyz.mxue.gathio
+version: 0.0.1
+description: 一个简单、联合、隐私优先的活动托管平台。
+homepage: https://github.com/lowercasename/gathio
+author: lowercasename
+application:
+  subdomain: gathio
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  public_path:
+    - /
+  routes:
+    - /=http://gathio.xyz.mxue.gathio.lzcapp:3000/
+services:
+  gathio:
+    image: registry.lazycat.cloud/mxuexxmy/lowercasename/gathio:6fad3688c4a3a612
+    binds:
+      - /lzcapp/var/config:/app/config
+      - /lzcapp/var/static:/app/static
+      - /lzcapp/var/events:/app/public/events
+  mongo:
+    image: registry.lazycat.cloud/mxuexxmy/library/mongo:3633d9020777dbfe
+    binds:
+      - /lzcapp/var/db:/data/db

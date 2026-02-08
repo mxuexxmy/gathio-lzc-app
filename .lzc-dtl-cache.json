@@ -1,0 +1,47 @@
+{
+  "name": "gathio",
+  "package": "xyz.mxue.gathio",
+  "description": "一个简单、联合、隐私优先的活动托管平台。",
+  "homepage": "https://github.com/lowercasename/gathio",
+  "author": "lowercasename",
+  "app_features": [
+    "public_path"
+  ],
+  "subdomain": "gathio",
+  "version": "0.0.1",
+  "public_paths": [
+    "/"
+  ],
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "gathio_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_ghcr.io_lowercasename_gathio_latest": {
+    "originalImage": "ghcr.io/lowercasename/gathio:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/lowercasename/gathio:6fad3688c4a3a612",
+    "timestamp": "2025-04-25T14:27:46.862Z"
+  },
+  "gathio_volume_/app/config_action": "emptyDir",
+  "gathio_volume_/app/config_location": "app_data",
+  "gathio_volume_/app/static_action": "emptyDir",
+  "gathio_volume_/app/static_location": "app_data",
+  "gathio_volume_/app/public/events_action": "emptyDir",
+  "gathio_volume_/app/public/events_location": "app_data",
+  "image_mongo_latest": {
+    "originalImage": "mongo:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mongo:3633d9020777dbfe",
+    "timestamp": "2025-04-25T14:29:06.201Z"
+  },
+  "mongo_volume_mongodb_data_db_/data/db_action": "emptyDir",
+  "mongo_volume_/data/db_location": "app_data"
+}
